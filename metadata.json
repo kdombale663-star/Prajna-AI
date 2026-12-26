@@ -1,0 +1,6 @@
+{
+  "name": "Prajna AI",
+  "description": "Prajna AI – Understand Better. Learn Smarter. Interactive 3D educational platform with PDF analysis, adaptive explanations, diagnostic quizzes, misunderstanding detection, and personalized re-teaching.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,138 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-navy-950: #060b16;
+  --color-navy-900: #0b1426;
+  --color-navy-800: #111f3a;
+  --color-navy-700: #1b2f56;
+  --color-royal-600: #1d4ed8;
+  --color-royal-500: #2563eb;
+  --color-electric-400: #38bdf8;
+  --color-electric-300: #7dd3fc;
+  --color-ice-50: #f4f7fb;
+  --color-ice-100: #eaf1fb;
+  --color-ice-200: #d8e5f7;
+  --color-violet-500: #6366f1;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: #f4f7fb;
+    color: #0b1426;
+    scroll-behavior: smooth;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  .font-display {
+    font-family: var(--font-display);
+  }
+
+  code,
+  pre,
+  .font-mono {
+    font-family: var(--font-mono);
+  }
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Subtle interactive 3D card tilt perspective */
+.perspective-card {
+  perspective: 1100px;
+}
+
+.tilt-surface {
+  transition: transform 220ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 220ms cubic-bezier(0.16, 1, 0.3, 1);
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.tilt-surface:hover {
+  transform: translateY(-2px);
+}
+
+/* Smooth page enter transition */
+@keyframes prajna-enter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-prajna-enter {
+  animation: prajna-enter 280ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Respect reduced motion preferences globally */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .animate-prajna-enter,
+  .tilt-surface {
+    animation: none !important;
+    transition: none !important;
+    transform: none !important;
+  }
+}
+
+/* Clean scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+/* Range slider styling for simulations */
+input[type="range"].prajna-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 6px;
+  border-radius: 9999px;
+  background: #dbeafe;
+  outline: none;
+}
+
+input[type="range"].prajna-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 9999px;
+  background: #1d4ed8;
+  border: 2px solid #ffffff;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.25);
+  cursor: pointer;
+}
